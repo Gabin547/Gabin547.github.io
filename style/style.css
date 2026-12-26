@@ -2252,3 +2252,44 @@ nav > a:hover {
     }
 
 }
+
+
+/* ============================================================
+   PAGE PROJET OS (osprojet.html)
+============================================================ */
+
+/* Galerie d'images */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Assure que les images dans les cartes ne débordent pas */
+.project-card .project-image-placeholder {
+    margin: 1.5rem 0;
+}
+
+/* Style des paragraphes de la page OS */
+.project-card > p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+    margin-bottom: 1.2rem;
+}
+
+.project-card > p strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Code inline */
+.project-card code {
+    font-family: monospace;
+    font-size: 0.85em;
+    background: rgba(10, 255, 183, 0.1);
+    color: var(--primary);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+}

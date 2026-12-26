@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/style.css">
+    <title>XOSIA OS - Gabin LEFORESTIER | Portfolio BTS SIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <nav>
+        <a href="index.html">ACCUEIL</a>
+        <a href="competence.html">COMPÉTENCES</a>
+        <a href="projets.html">PROJETS</a>
+        <a href="veille.html">VEILLE</a>
+        <div class="dropdown">
+            <a href="contexte.html" class="dropdown-toggle">CONTEXTE</a>
+            <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+            <div class="dropdown-menu">
+                <a href="contexte.html#contexte-pro-1"><i class="fas fa-circle"></i> Contexte Pro 1</a>
+                <a href="contexte.html#contexte-pro-2"><i class="fas fa-circle"></i> Contexte Pro 2</a>
+                <a href="contexte.html#contexte-pro-3"><i class="fas fa-circle"></i> Contexte Pro 3</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== SECTION HERO ========== -->
+    <section class="hero projets-hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-text">
+                    <i class="fas fa-microchip"></i> // PROJET_SYSTEME
+                </span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">XOSIA</span>
+                <span class="title-line glitch-text">OS</span>
+            </h1>
+            <div class="hero-subtitle">
+                <div class="typewriter">
+                    <span class="static-text">Noyau 32 bits · C & Assembleur</span>
+                </div>
+                <p class="sub-badge">▸ PROJET PERSONNEL · 2025-2026</p>
+            </div>
+            <p class="hero-description">
+                [<span class="cmd">root@xosia</span>:~<span class="cmd">$</span>] <span class="cmd-text">uname -a</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== SECTION INTRODUCTION ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ INTRODUCTION</span>
+                <h2 class="section-title">LE <span class="title-accent">PROJET</span></h2>
+            </div>
+
+            <div class="project-major">
+                <div class="project-major-badge">PROJET PERSONNEL</div>
+                <div class="project-major-content">
+                    <div class="project-major-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="project-major-info">
+                        <h3>XOSIA OS · Comprendre les entrailles du numérique</h3>
+                        <p class="project-major-desc">
+                            XOSIA OS est un système d'exploitation minimaliste en 32 bits que j'ai développé entièrement 
+                            seul, en C et en Assembleur x86. Ce projet est né d'une envie : comprendre ce qui se passe 
+                            <strong>vraiment</strong> quand un ordinateur démarre, quand on appuie sur une touche, ou 
+                            quand le processeur passe d'une tâche à une autre. Loin des abstractions des systèmes modernes, 
+                            j'ai dû écrire chaque ligne de code qui permet à la machine de prendre vie.
+                        </p>
+                        <div class="project-major-tech">
+                            <span>C</span>
+                            <span>Assembleur x86</span>
+                            <span>GRUB / Multiboot</span>
+                            <span>QEMU</span>
+                            <span>Makefile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION ARCHITECTURE ========== -->
+    <section class="projects-section" style="background: linear-gradient(180deg, transparent, rgba(10, 255, 183, 0.02));">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ ARCHITECTURE</span>
+                <h2 class="section-title">COMMENT ÇA <span class="title-accent">MARCHE</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-cubes"></i></div>
+                    <div class="project-badge">STRUCTURE</div>
+                </div>
+                <h3>L'architecture générale</h3>
+                <p>
+                    XOSIA OS est construit autour de plusieurs modules qui collaborent ensemble. 
+                    Le <strong>bootloader</strong> (GRUB) est chargé par le BIOS et se charge de passer le processeur 
+                    en mode protégé 32 bits avant de transférer le contrôle à mon noyau. Le <strong>noyau</strong> 
+                    (kernel.c) initialise ensuite les composants matériels : le PIC (contrôleur d'interruptions), 
+                    l'IDT (table des interruptions), le Timer (PIT) et le clavier (PS/2). Enfin, la boucle principale 
+                    du noyau lit les événements matériels et affiche le résultat dans la mémoire vidéo VGA.
+                </p>
+
+                <!-- IMAGE 1 : Schéma de l'architecture -->
+                <div class="project-image-placeholder">
+                    <img src="images/OS_architecture.png">
+                    <div class="placeholder-content">
+                    </div>
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>Bootloader</span>
+                    <span>Kernel</span>
+                    <span>VGA</span>
+                    <span>PIC</span>
+                    <span>IDT</span>
+                    <span>Timer</span>
+                    <span>Clavier</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION BOOTLOADER ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_01</span>
+                <h2 class="section-title">LE <span class="title-accent">BOOTLOADER</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-power-off"></i></div>
+                    <div class="project-badge">GRUB & MULTIBOOT</div>
+                </div>
+                <h3>Le démarrage de la machine</h3>
+                <p>
+                    Au démarrage, le BIOS cherche un support bootable et charge le <strong>MBR</strong> (Master Boot Record) 
+                    sur les 512 premiers octets du disque. Plutôt que de réécrire un bootloader complet, j'ai choisi 
+                    d'utiliser <strong>GRUB</strong> avec la spécification <strong>Multiboot</strong>. C'est GRUB qui 
+                    passe le processeur en mode protégé 32 bits et qui charge mon noyau en mémoire. Pour que GRUB 
+                    reconnaisse mon noyau, j'ai dû placer un en-tête magique (le nombre <code>0x1BADB002</code>) 
+                    au tout début de mon fichier <code>kernel_entry.asm</code>. C'est ce que l'on appelle l'en-tête 
+                    Multiboot.
+                </p>
+                <p>
+                    Le <strong>linker script</strong> (linker.ld) joue un rôle essentiel : il indique au compilateur 
+                    de placer la section <code>.multiboot</code> en premier, à l'adresse <code>1M</code> (0x100000), 
+                    pour que GRUB puisse la trouver. Le <code>Makefile</code> orchestre ensuite la compilation de 
+                    tous les fichiers C et Assembleur, et la génération de l'image ISO bootable avec <code>grub-mkrescue</code>.
+                </p>
+
+                <!-- IMAGE 2 : Code kernel_entry.asm -->
+                <div class="project-image-placeholder">
+                    <img src="images/code_kernel_entry_asm.png" alt="Code assembleur Multiboot">
+                </div>
+
+                <!-- IMAGE 3 : grub.cfg -->
+                <div class="project-image-placeholder" style="margin-top: 1.5rem;">
+                    <img src="images/code_grub_cfg.png" alt="Fichier grub.cfg">
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>GRUB</span>
+                    <span>Multiboot</span>
+                    <span>Linker Script</span>
+                    <span>Makefile</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION MODE PROTEGE & GDT ========== -->
+        <!-- ========== SECTION MODE PROTEGE & GDT ========== -->
+    <section class="projects-section" style="background: linear-gradient(180deg, transparent, rgba(255, 42, 109, 0.02));">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_02</span>
+                <h2 class="section-title">MODE PROTÉGÉ & <span class="title-accent">GDT</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-shield-halved"></i></div>
+                    <div class="project-badge">GDT</div>
+                </div>
+                <h3>La GDT et le passage en 32 bits</h3>
+                <p>
+                    La <strong>GDT</strong> (Global Descriptor Table) est une table qui définit les segments mémoire 
+                    utilisés par le processeur. Chaque entrée de la GDT décrit un segment : son adresse de base, 
+                    sa taille, et ses droits d'accès (lecture, écriture, exécution). J'ai dû configurer trois entrées : 
+                    un descripteur nul obligatoire, un segment de code, et un segment de données. Sans cette table, 
+                    impossible de passer en mode protégé.
+                </p>
+                <p>
+                    Le schéma ci-dessous explique comment le processeur transforme une <strong>adresse logique</strong> 
+                    (utilisée par le programme) en <strong>adresse physique</strong> (la vraie case mémoire dans la RAM). 
+                    L'adresse logique est divisée en deux parties : un <strong>sélecteur de segment</strong> (16 bits) 
+                    qui sert d'index dans la GDT, et un <strong>déplacement / offset</strong> (32 bits) qui indique la 
+                    position à l'intérieur du segment. Le processeur utilise le sélecteur pour lire le <strong>descripteur</strong> 
+                    correspondant dans la GDT (la bande violette), en extrait l'<strong>adresse de base</strong>, puis 
+                    additionne cette base à l'offset pour obtenir l'adresse physique finale.
+                </p>
+                <p>
+                    Dans XOSIA OS, j'ai configuré la GDT avec des segments "plats" (base = 0, limite = 4 Go), 
+                    ce qui simplifie énormément les choses : l'adresse physique est égale à l'offset. C'est pour ça 
+                    que je peux écrire directement à l'adresse <code>0xB8000</code> pour accéder à la mémoire vidéo, 
+                    sans me soucier de la segmentation. Le passage du mode réel (16 bits) au mode protégé (32 bits) 
+                    se fait en désactivant les interruptions (<code>cli</code>), en chargeant la GDT (<code>lgdt</code>), 
+                    en activant le bit PE du registre <code>CR0</code>, puis en effectuant un saut lointain.
+                </p>
+
+                <!-- IMAGE 4 : Schéma GDT -->
+                <div class="project-image-placeholder">
+                    <img src="images/schema_gdt.jpg" alt="Schéma de la GDT et de la segmentation">
+                </div>
+
+                <div class="project-image-placeholder" style="margin-top: 1.5rem;">
+                    <img src="images/jump_to_gdt.png" alt="entrée dans la gdt">
+                </div>
+
+                <!-- IMAGE 5 : Code GDT -->
+                <div class="project-image-placeholder" style="margin-top: 1.5rem;">
+                    <img src="images/code_gdt_asm.png" alt="Code de la GDT">
+                </div>
+
+                
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>GDT</span>
+                    <span>Mode protégé</span>
+                    <span>Registre CR0</span>
+                    <span>Segmentation</span>
+                    <span>Assembleur x86</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION MEMOIRE VIDEO ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_03</span>
+                <h2 class="section-title">MÉMOIRE <span class="title-accent">VIDÉO (VGA)</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-desktop"></i></div>
+                    <div class="project-badge">VGA</div>
+                </div>
+                <h3>L'affichage en mémoire vidéo</h3>
+                <p>
+                    La première victoire de tout développeur d'OS, c'est d'afficher un caractère à l'écran. En mode 
+                    texte VGA, la mémoire vidéo est mappée à l'adresse <code>0xB8000</code>. Chaque case de l'écran 
+                    (80 colonnes × 25 lignes) est codée sur <strong>2 octets</strong> : le premier contient le code ASCII 
+                    du caractère, le second contient l'attribut de couleur (fond + texte). Pour écrire un caractère, 
+                    il suffit de calculer sa position avec la formule <code>(ligne * 80) + colonne</code> et d'écrire 
+                    dans cette case.
+                </p>
+                <p>
+                    J'ai développé une fonction <code>write_on_screen</code> qui gère le déplacement du curseur, le 
+                    retour à la ligne automatique (line wrap) et le défilement de l'écran (scroll) quand on arrive 
+                    en bas. Le <strong>scroll</strong> consiste à déplacer toutes les lignes d'une case vers le haut 
+                    (de la case 80 à 1999), puis à nettoyer la dernière ligne avec des espaces. C'est exactement 
+                    comme ça que fonctionne un terminal.
+                </p>
+
+                <!-- IMAGE 6 : Code write_on_screen -->
+                <div class="project-image-placeholder">
+                    <img src="images/function_write_on_screen.png" alt="Code de write_on_screen">
+                </div>
+
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>VGA</span>
+                    <span>0xB8000</span>
+                    <span>Scroll</span>
+                    <span>Line Wrap</span>
+                    <span>Curseur</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION IDT & PIC ========== -->
+    <section class="projects-section" style="background: linear-gradient(180deg, transparent, rgba(10, 255, 183, 0.02));">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_04</span>
+                <h2 class="section-title">INTERRUPTIONS · <span class="title-accent">IDT & PIC</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-bolt"></i></div>
+                    <div class="project-badge">IDT & PIC</div>
+                </div>
+                <h3>Écouter le matériel</h3>
+                <p>
+                    Un OS sans interruptions est un OS sourd. L'<strong>IDT</strong> (Interrupt Descriptor Table) 
+                    est un tableau de 256 entrées qui dit au processeur : "Quand l'interruption numéro X arrive, 
+                    va exécuter la fonction à cette adresse". J'ai configuré l'IDT pour gérer les exceptions du 
+                    processeur (comme la division par zéro) et les interruptions matérielles.
+                </p>
+                <p>
+                    Le <strong>PIC</strong> (Programmable Interrupt Controller) est la puce qui reçoit les signaux 
+                    du matériel (clavier, timer, disque...) et les transmet au processeur. Par défaut, le PIC envoie 
+                    les interruptions sur les numéros 0 à 15, qui entrent en conflit avec les exceptions du processeur. 
+                    J'ai donc dû le <strong>remapper</strong> pour qu'il utilise les interruptions 32 à 47. C'est une 
+                    étape cruciale pour que le Timer (IRQ 0) et le clavier (IRQ 1) fonctionnent correctement.
+                </p>
+                <p>
+                    La fonction <code>idt_init()</code> ci-dessous montre comment je remplis les 256 entrées de l'IDT.
+                    Les interruptions <strong>32</strong> (Timer) et <strong>33</strong> (Clavier) sont respectivement
+                    aiguillées vers leurs handlers <code>isr_timer</code> et <code>isr_keyboard</code>. Les handlers
+                    en assembleur (ci-dessous) sauvegardent les registres avec <code>pushad</code>, appellent la
+                    fonction C correspondante, restaurent les registres avec <code>popad</code>, puis retournent
+                    de l'interruption avec <code>iret</code>.
+                </p>
+
+                <!-- IMAGE 8 : Code idt.c -->
+                <div class="project-image-placeholder">
+                    <img src="images/code_idt_c.png" alt="Code de l'IDT"> 
+                    
+                </div>
+
+                <!-- IMAGE 9 : Code idt.asm -->
+                <div class="project-image-placeholder" style="margin-top: 1.5rem;">
+                    <img src="images/isr_asm_idt_asm.png" alt="Code assembleur des handlers IDT">
+                    
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>IDT</span>
+                    <span>PIC</span>
+                    <span>IRQ 0 & 1</span>
+                    <span>Remapping</span>
+                    <span>Handlers ASM/C</span>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- ========== SECTION TIMER ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_05</span>
+                <h2 class="section-title">LE <span class="title-accent">TEMPS RÉEL</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-clock"></i></div>
+                    <div class="project-badge">TIMER (PIT)</div>
+                </div>
+                <h3>Le battement de cœur du système</h3>
+                <p>
+                    Le <strong>PIT</strong> (Programmable Interval Timer) est une puce qui envoie une interruption 
+                    régulière au processeur. C'est ce qui donne à l'OS une notion de temps. Pour le configurer, 
+                    j'ai dû lui envoyer un <strong>diviseur</strong> : la fréquence de base est de 1 193 182 Hz, 
+                    et en divisant par 11931, on obtient environ 100 interruptions par seconde (100 Hz). Le PIT 
+                    envoie donc l'IRQ 0 (interruption 32 dans notre IDT) 100 fois par seconde.
+                </p>
+                <p>
+                    Cette interruption 32 est aiguillée vers mon handler <code>isr_timer</code> (en assembleur), 
+                    qui appelle la fonction C <code>timer_handler</code>. Cette fonction incrémente une variable 
+                    <code>ticks</code> et envoie l'<strong>EOI</strong> (End Of Interrupt) au PIC via le port 
+                    <code>0x20</code> pour lui dire que l'interruption a été traitée. C'est la base de toute 
+                    gestion du temps dans un OS : chaque tick est une unité de temps que le noyau peut utiliser 
+                    pour planifier des tâches, gérer des timeouts ou animer un curseur.
+                </p>
+
+                <!-- IMAGE 10 : Code timer.c -->
+                <div class="project-image-placeholder">
+                    <img src="images/timer_c.png" alt="Code du Timer">
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>PIT</span>
+                    <span>IRQ 0</span>
+                    <span>100 Hz</span>
+                    <span>EOI</span>
+                    <span>ticks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION CLAVIER ========== -->
+    <section class="projects-section" style="background: linear-gradient(180deg, transparent, rgba(255, 42, 109, 0.02));">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_06</span>
+                <h2 class="section-title">LE <span class="title-accent">CLAVIER</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-keyboard"></i></div>
+                    <div class="project-badge">PS/2</div>
+                </div>
+                <h3>L'interaction avec l'utilisateur</h3>
+                <p>
+                    Le clavier PS/2 envoie un <strong>scancode</strong> sur le port <code>0x60</code> à chaque 
+                    appui et chaque relâchement de touche. Un scancode est un numéro qui identifie la touche 
+                    physique (par exemple, <code>0x10</code> pour la touche 'A' sur un clavier AZERTY). Le bit 
+                    de poids fort (0x80) indique que la touche est relâchée. J'ai dû créer une <strong>table 
+                    de correspondance</strong> (AZERTY) pour traduire ces scancodes en caractères affichables.
+                </p>
+                <p>
+                    La gestion du clavier est plus complexe qu'elle n'y paraît : il faut gérer la <strong>répétition 
+                    de touche</strong> (quand on maintient une touche enfoncée, le contrôleur envoie le scancode en 
+                    boucle), les <strong>touches modificatrices</strong> (Shift, Verr Maj), le <strong>Backspace</strong> 
+                    (avec une limite pour ne pas effacer le prompt), la touche <strong>Entrée</strong> (retour à la 
+                    ligne + prompt) et l'<strong>espace</strong>. J'ai aussi dû gérer le <strong>défilement</strong> 
+                    de l'écran (scroll) quand on écrit beaucoup de texte.
+                </p>
+
+                <!-- IMAGE 12 : Code clavier -->
+                <div class="project-image-placeholder">
+                    <img src="images/azerty_code_c.png" alt="Code du clavier">
+                </div>
+
+                <div class="project-image-placeholder">
+                    <img src="images/azerty_shift_code.png" alt="Code du clavier">
+                </div>
+
+                <!-- IMAGE 13 : QEMU Terminal -->
+                <div class="project-image-placeholder" style="margin-top: 1.5rem;">
+                    <img src="images/affichage_complet.png" alt="Terminal XOSIA OS">
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>PS/2</span>
+                    <span>Scancodes</span>
+                    <span>AZERTY</span>
+                    <span>Shift</span>
+                    <span>Verr Maj</span>
+                    <span>Backspace</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION CURSEUR MATERIEL ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ PHASE_07</span>
+                <h2 class="section-title">CURSEUR <span class="title-accent">MATÉRIEL</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-i-cursor"></i></div>
+                    <div class="project-badge">CRTC</div>
+                </div>
+                <h3>Le curseur clignotant</h3>
+                <p>
+                    Le curseur matériel n'est pas dessiné dans la mémoire vidéo. Il est géré par le <strong>CRTC</strong> 
+                    (Cathode Ray Tube Controller) via deux ports d'I/O : <code>0x3D4</code> (adresse) et 
+                    <code>0x3D5</code> (données). Pour déplacer le curseur, on envoie sa position en deux fois : 
+                    d'abord l'octet de poids fort (registre <code>0x0E</code>), puis l'octet de poids faible 
+                    (registre <code>0x0F</code>). J'ai aussi configuré sa forme en utilisant les registres 
+                    <code>0x0A</code> (ligne de début) et <code>0x0B</code> (ligne de fin) pour obtenir un 
+                    curseur souligné.
+                </p>
+
+                <!-- IMAGE 14 : Code curseur -->
+                <div class="project-image-placeholder">
+                    <img src="images/update_cursor_c.png" alt="Code du curseur matériel">
+                </div>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>CRTC</span>
+                    <span>0x3D4 / 0x3D5</span>
+                    <span>0x0A / 0x0B</span>
+                    <span>0x0E / 0x0F</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION BILAN ========== -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">>_ BILAN</span>
+                <h2 class="section-title">CE QUE J'AI <span class="title-accent">APPRIS</span></h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-header">
+                    <div class="project-icon-large"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="project-badge">COMPÉTENCES</div>
+                </div>
+                <h3>Les compétences acquises</h3>
+                <p>
+                    Ce projet m'a permis de développer des compétences très rares en BTS SIO. Sur le plan 
+                    technique, j'ai appris à programmer en <strong>assembleur x86</strong>, à comprendre le 
+                    fonctionnement d'un <strong>processeur</strong> (registres, mode protégé, segmentation), 
+                    à gérer la <strong>mémoire vidéo</strong> et les <strong>interruptions matérielles</strong>. 
+                    J'ai aussi appris à utiliser des outils professionnels comme <strong>GRUB</strong>, 
+                    <strong>QEMU</strong>, <strong>NASM</strong> et <strong>GCC</strong>.
+                </p>
+                <p>
+                    Mais ce projet m'a surtout appris la <strong>persévérance</strong>. J'ai passé des heures à 
+                    débugger des Triple Faults qui redémarrent la machine en boucle, à me battre contre des 
+                    pointeurs fous, à chercher pourquoi mon curseur ne s'affichait pas. Chaque victoire (un 
+                    pixel qui clignote, un caractère qui s'affiche, une touche qui répond) a été une énorme 
+                    source de motivation. Aujourd'hui, je comprends ce qui se passe quand j'appuie sur une touche 
+                    de mon clavier.
+                </p>
+
+                <div class="project-tech-list" style="margin-top: 1.5rem;">
+                    <span>Persévérance</span>
+                    <span>Autonomie</span>
+                    <span>Rigueur</span>
+                    <span>Curiosité</span>
+                    <span>Passion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch-small">&lt;G.L/&gt;</span>
+                </div>
+                <p class="footer-text">© 2025 GABIN LEFORESTIER · BTS SIO SLAM · DÉVELOPPEUR BAS NIVEAU & CRYPTOLOGIE</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
